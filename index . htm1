@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISHAN AI Social Media Manager</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #090d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 18px;
+}
+
+header {
+    padding: 20px 0;
+}
+
+header h1 {
+    color: #7c9cff;
+    font-size: 25px;
+}
+
+header p {
+    color: #9ba8c7;
+    margin-top: 8px;
+}
+
+h2 {
+    margin: 25px 0 15px;
+    font-size: 19px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.card {
+    background: #151d30;
+    border: 1px solid #293653;
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.card .icon {
+    font-size: 27px;
+}
+
+.card h3 {
+    font-size: 14px;
+    margin: 12px 0 7px;
+}
+
+.card p {
+    color: #9ba8c7;
+    font-size: 12px;
+}
+
+.status {
+    color: #55e6a5;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.panel {
+    background: #151d30;
+    border: 1px solid #293653;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+button {
+    background: #536fff;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #394764;
+    background: #0c1322;
+    color: white;
+    margin-top: 12px;
+}
+
+.task {
+    background: #202b42;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.task button {
+    margin-right: 5px;
+}
+
+.reject {
+    background: #c34c62;
+}
+
+footer {
+    text-align: center;
+    color: #7f8ba8;
+    padding: 30px 0;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ ISHAN AI</h1>
+    <p>AI Social Media Manager</p>
+    <p>Welcome to your creative workspace.</p>
+</header>
+
+<h2>🤖 AI Agents</h2>
+
+<div class="dashboard">
+
+    <div class="card">
+        <div class="icon">🔎</div>
+        <h3>Researcher Agent</h3>
+        <p>Content research</p>
+        <div class="status">Ready</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">📊</div>
+        <h3>Competitor Analysis</h3>
+        <p>Trend analysis</p>
+        <div class="status">Ready</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎬</div>
+        <h3>Video Generator</h3>
+        <p>AI video creation</p>
+        <div class="status">Coming Soon</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">✂️</div>
+        <h3>Video Editor</h3>
+        <p>Professional editing</p>
+        <div class="status">Coming Soon</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">✅</div>
+        <h3>Approval Agent</h3>
+        <p>Review your videos</p>
+        <div class="status">Ready</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Auto Upload Agent</h3>
+        <p>Social media publishing</p>
+        <div class="status">Coming Soon</div>
+    </div>
+
+</div>
+
+<h2>📅 Daily Workflow</h2>
+
+<div class="panel">
+    <p>🌅 4:00 AM — Research starts</p>
+    <p style="margin-top:12px">📊 7:00 AM — Competitor analysis</p>
+    <p style="margin-top:12px">🎬 7:00 AM onwards — Content creation</p>
+    <p style="margin-top:12px">✅ 2:00 PM — Videos ready for approval</p>
+    <p style="margin-top:12px">🚀 Publishing — Only after your approval</p>
+</div>
+
+<h2>📱 Social Media Accounts</h2>
+
+<div class="dashboard">
+    <div class="card">📸 Instagram<br><br>Not Connected</div>
+    <div class="card">▶️ YouTube<br><br>Not Connected</div>
+    <div class="card">📘 Facebook<br><br>Not Connected</div>
+</div>
+
+<h2>🎥 Add Video for Approval</h2>
+
+<div class="panel">
+    <input id="videoName" placeholder="Enter video name">
+
+    <button onclick="addVideo()">Add Video</button>
+
+    <div id="videoList"></div>
+</div>
+
+<h2>🎙️ Voice Assistant</h2>
+
+<div class="panel">
+    <p>Talk to your AI assistant.</p>
+    <button onclick="speak()">🔊 Test Voice</button>
+</div>
+
+<footer>
+    ISHAN AI © 2026<br>
+    Your Creative Control Center
+</footer>
+
+<script>
+
+let videos = JSON.parse(
+    localStorage.getItem("ishanVideos") || "[]"
+);
+
+function saveVideos() {
+    localStorage.setItem(
+        "ishanVideos",
+        JSON.stringify(videos)
+    );
+}
+
+function showVideos() {
+    let list = document.getElementById("videoList");
+    list.innerHTML = "";
+
+    videos.forEach((video, index) => {
+
+        let div = document.createElement("div");
+        div.className = "task";
+
+        let title = document.createElement("p");
+        title.textContent = video.name + " — " + video.status;
+        div.appendChild(title);
+
+        if (video.status === "Pending Approval") {
+
+            let approve = document.createElement("button");
+            approve.textContent = "Approve";
+            approve.onclick = () => updateVideo(index, "Approved");
+
+            let reject = document.createElement("button");
+            reject.textContent = "Reject";
+            reject.className = "reject";
+            reject.onclick = () => updateVideo(index, "Rejected");
+
+            div.appendChild(approve);
+            div.appendChild(reject);
+        }
+
+        list.appendChild(div);
+    });
+}
+
+function addVideo() {
+    let name = document.getElementById("videoName").value.trim();
+
+    if (!name) {
+        alert("Please enter a video name.");
+        return;
+    }
+
+    videos.push({
+        name: name,
+        status: "Pending Approval"
+    });
+
+    saveVideos();
+    showVideos();
+
+    document.getElementById("videoName").value = "";
+}
+
+function updateVideo(index, status) {
+    videos[index].status = status;
+    saveVideos();
+    showVideos();
+}
+
+function speak() {
+    if (!("speechSynthesis" in window)) {
+        alert("Voice is not supported in this browser.");
+        return;
+    }
+
+    let message = new SpeechSynthesisUtterance(
+        "Welcome to Ishan AI Social Media Manager."
+    );
+
+    message.lang = "en-IN";
+    speechSynthesis.speak(message);
+}
+
+showVideos();
+
+</script>
+
+</body>
+</html>
